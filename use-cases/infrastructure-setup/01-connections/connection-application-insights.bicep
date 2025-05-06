@@ -45,6 +45,7 @@ resource connection 'Microsoft.CognitiveServices/accounts/connections@2025-04-01
     category: 'AppInsights'
     target: ((newOrExisting == 'new') ? newAppInsights.id : existingAppInsights.id)
     authType: 'ApiKey'
+    isSharedToAll: true
     credentials: {
       key: ((newOrExisting == 'new') ? newAppInsights.properties.ConnectionString : existingAppInsights.properties.ConnectionString)
     }
